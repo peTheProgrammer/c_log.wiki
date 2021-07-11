@@ -73,16 +73,16 @@ This function will free the global data. This should only be called when all the
 ```
 CL_Logger *CL_LOGGER_CREATE(uint16_t output_count, const char *name, const char *pattern);
 ```
-- output count -> how many output FILE structures are to be added with `CL_LOGGER_OUTPUT_ADD` to the logger. The value should be higher than zero.
-- name -> the name of the logger which can be output when logging if it is contained in the pattern. If left NULL the logger will be named "UNNAMED".
-- pattern -> a string that will define the format of the output when logging. It can contain any of the following formats:
-  - %F -> the source file at which the logging was done (ex: main.c)
-  - %L -> the line of the file at which the logging was done
-  - %T -> the time at which the logging was done with HH:MM:SS format where HH is the hour, MM are the minutes and SS are the seconds
-  - %M -> the message that is passed to the logging function
-  - %N -> the name of the logger
-  - %C -> the start and end of color. ex: %C Hello world %C ; in this case Hello world will be printed in color.
-  - %V -> the name of the log level which can be TRACE, INFO, WARN, ERROR or FATAL
+- `output count` how many output FILE structures are to be added with `CL_LOGGER_OUTPUT_ADD` to the logger. The value should be higher than zero.
+- `name` the name of the logger which can be output when logging if it is contained in the pattern. If left NULL the logger will be named "UNNAMED".
+- `pattern` a string that will define the format of the output when logging. It can contain any of the following formats:
+  - `%F` the source file at which the logging was done (ex: main.c)
+  - `%L` the line of the file at which the logging was done
+  - `%T` the time at which the logging was done with HH:MM:SS format where HH is the hour, MM are the minutes and SS are the seconds
+  - `%M` the message that is passed to the logging function
+  - `%N` the name of the logger
+  - `%C` the start and end of color. ex: %C Hello world %C ; in this case Hello world will be printed in color.
+  - `%V` the name of the log level which can be TRACE, INFO, WARN, ERROR or FATAL
 
   If NULL is passed the pattern will be set to CL_DEFAULT_PATTERN macro which can be changed when compiling the `c_log.c` file by adding a 
   define to the build configuration.
@@ -103,9 +103,9 @@ void CL_LOGGER_OUTPUT_ADD(CL_Logger *logger, FILE *file, uint8_t color_enabled);
 ```
 This function will add an output to a logger.
 
-- logger -> the logger to which the output file will be added.
-- file -> the file to be added as output. This can be `stdout`, `stderr` or any file from the file system.
-- color_enabled -> whether to enable colors in the output. This option can be either `CL_COLOR_ENABLED` or `CL_COLOR_DISABLED`. If the file is from the file system the colors should be disabled.
+- `logger` the logger to which the output file will be added.
+- `file` the file to be added as output. This can be `stdout`, `stderr` or any file from the file system.
+- `color_enabled` whether to enable colors in the output. This option can be either `CL_COLOR_ENABLED` or `CL_COLOR_DISABLED`. If the file is from the file system the colors should be disabled.
 
 ### CL_LOG_...
 ```
@@ -117,5 +117,5 @@ void CL_LOG_FATAL(Logger *logger, const char *format, ...)
 ```
 These functions are used to log using a specific logger.
 
-- logger -> the logger used to output
-- format and ... -> these can be used like the printf function
+- `logger` the logger used to output
+- `format` and `...` these can be used like the printf function
