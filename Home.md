@@ -55,7 +55,7 @@ int main(int argc, char **argv)
 
 ## Functions
 
-Note these are macros that wrap functions. It is done this way so that the macros can pass the \_\_FILE\_\_ and \_\_LINE\_\_ defines directly to the functions instead of the programmer having to type those out as parameters of the function.
+Note that these are macros that wrap functions. It is done this way so that the macros can pass the \_\_FILE\_\_ and \_\_LINE\_\_ defines directly to the functions instead of the programmer having to type those out as parameters of the function.
 
 ### CL_INIT
 ```
@@ -73,7 +73,7 @@ This function will free the global data. This should only be called when all the
 ```
 CL_Logger *CL_LOGGER_CREATE(uint16_t output_count, const char *name, const char *pattern);
 ```
-- output count -> how many output FILE structures are to be added with `CL_LOGGER_OUTPUT_ADD` to the logger. This can be `stdout`, `stderr` or any file from the file system. This value should be higher than zero.
+- output count -> how many output FILE structures are to be added with `CL_LOGGER_OUTPUT_ADD` to the logger. The value should be higher than zero.
 - name -> the name of the logger which can be output when logging if it is contained in the pattern. If left NULL the logger will be named "UNNAMED".
 - pattern -> a string that will define the format of the output when logging. It can contain any of the following formats:
   - %F -> the source file at which the logging was done (ex: main.c)
@@ -87,6 +87,35 @@ CL_Logger *CL_LOGGER_CREATE(uint16_t output_count, const char *name, const char 
   If NULL is passed the pattern will be set to CL_DEFAULT_PATTERN macro which can be changed when compiling the `c_log.c` file by adding a 
   define to the build configuration.
   
+  To put a `%` character in the pattern two percent signs must be put like so `%%`.
 
+The function returns the pointer to the logger.
 
+### CL_LOGGER_DESTROY
+```
+void CL_LOGGER_DESTROY(Logger *logger);
+```
+This function will free the data related to the logger.
 
+### CL_LOGGER_OUTPUT_ADD
+```
+void CL_LOGGER_OUTPUT_ADD(CL_Logger *logger, FILE *file, uint8_t color_enabled);
+```
+This function will add an output to a logger.
+
+- logger -> the logger to which the output file will be added.
+- file -> the file to be added as output. This can be `stdout`, `stderr` or any file from the file system.
+- color_enabled -> whether to enable colors in the output. This option can be either `CL_COLOR_ENABLED` or `CL_COLOR_DISABLED`. If the file is from the file system the colors should be disabled.
+
+### CL_LOG_...
+```
+void CL_LOG_TRACE(Logger *logger, const char *format, ...)
+void CL_LOG_INFO(Logger *logger, const char *format, ...)
+void CL_LOG_WARN(Logger *logger, const char *format, ...)
+void CL_LOG_ERROR(Logger *logger, const char *format, ...)
+void CL_LOG_FATAL(Logger *logger, const char *format, ...)
+```
+These functions are used to log using a specific logger.
+
+- logger -> the logger used to output
+- format and ... -> these can be used like the printf function
