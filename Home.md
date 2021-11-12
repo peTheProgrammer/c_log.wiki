@@ -13,7 +13,7 @@ The logging can be disabled for release builds by defining a macro before includ
 
 ## Example
 
-The following example is taken from the Sandbox folder of the project. It will create 2 loggers and show some output to demonstrate the capabilities of the library.
+The following example will create 2 loggers and show some output to demonstrate the capabilities of the library.
 
 ```
 #include <stdlib.h>
@@ -57,18 +57,6 @@ int main(int argc, char **argv)
 
 Note that these are macros that wrap functions. It is done this way so that the macros can pass the \_\_FILE\_\_ and \_\_LINE\_\_ defines directly to the functions instead of the programmer having to type those out as parameters of the function.
 
-### CL_INIT
-```
-void CL_INIT(void);
-```
-This function will initialize the global data required to create and use loggers. If not called explicitly it will be called when creating a logger.
-
-### CL_TERMINATE
-```
-void CL_TERMINATE(void);
-```
-This function will free the global data. This should only be called when all the loggers have been destroyed.
-
 ### CL_LOGGER_CREATE
 ```
 CL_Logger *CL_LOGGER_CREATE(uint16_t output_count, const char *name, const char *pattern);
@@ -99,13 +87,14 @@ This function will free the data related to the logger.
 
 ### CL_LOGGER_OUTPUT_ADD
 ```
-void CL_LOGGER_OUTPUT_ADD(CL_Logger *logger, FILE *file, uint8_t color_enabled);
+void CL_LOGGER_OUTPUT_ADD(CL_Logger *logger, FILE *file);
 ```
 This function will add an output to a logger.
 
 - `logger` the logger to which the output file will be added.
 - `file` the file to be added as output. This can be `stdout`, `stderr` or any file from the file system.
-- `color_enabled` whether to enable colors in the output. This option can be either `CL_COLOR_ENABLED` or `CL_COLOR_DISABLED`. If the file is from the file system the colors should be disabled.
+
+If the file is `stdout` colors will be enabled.
 
 ### CL_LOG_...
 ```
@@ -118,4 +107,20 @@ void CL_LOG_FATAL(Logger *logger, const char *format, ...)
 These functions are used to log using a specific logger.
 
 - `logger` the logger used to output
-- `format` and `...` these can be used like the printf function
+- `format` and `...` these can be used like the `printf` function
+
+### CL_INIT (DEPRECATED)
+```
+void CL_INIT(void);
+```
+(This function will initialize the global data required to create and use loggers. If not called explicitly it will be called when creating a logger.)
+
+This function now does nothing but the define was kept for compatibility with old code.
+
+### CL_TERMINATE (DEPRECATED)
+```
+void CL_TERMINATE(void);
+```
+(This function will free the global data. This should only be called when all the loggers have been destroyed.)
+
+This function now does nothing but the define was kept for compatibility with old code.
