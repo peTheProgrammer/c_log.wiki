@@ -103,3 +103,29 @@ These functions are used to log using a specific logger.
 
 - `logger` the logger used to output
 - `format` and `...` these can be used like the in `printf` function
+
+### Log Levels
+```
+typedef enum CL_LogLevel
+{
+	CL_LOG_LEVEL_FATAL = 0,
+	CL_LOG_LEVEL_ERROR,
+	CL_LOG_LEVEL_WARN,
+	CL_LOG_LEVEL_INFO,
+	CL_LOG_LEVEL_TRACE
+} CL_LogLevel;
+```
+The different levels a logger can be at. No output will occur if the level of the logger is higher than the level of the function being called.
+For example, if `CL_LOG_TRACE` is called when the level is set to `CL_LOG_LEVEL_WARN` no output will occur, however if `CL_LOG_ERROR` is called then output will occur.
+
+### CL_LOG_LVL_SET
+```
+void CL_LOGGER_LVL_SET(CL_Logger *logger, CL_LogLevel lvl);
+```
+Sets the level at which the logger is to output.
+
+### CL_LOG_LVL_GET
+```
+CL_LogLevel CL_LOGGER_LVL_GET(CL_Logger *logger);
+```
+Returns the set level of the specified logger.
