@@ -25,8 +25,6 @@ The following example will create 2 loggers and show some output to demonstrate 
 
 int main(int argc, char **argv)
 {
-	CL_INIT();
-
 	CL_Logger *logger = CL_LOGGER_CREATE(1, "LOGGER", "[%T] (%N) %% %C%V\t%F, %L %M%C");
 	CL_LOGGER_OUTPUT_ADD(logger, stdout, CL_COLOR_ENABLED);
 
@@ -47,8 +45,6 @@ int main(int argc, char **argv)
 
 	CL_LOGGER_DESTROY(logger);
 	CL_LOGGER_DESTROY(logger2);
-
-	CL_TERMINATE();
 }
 
 ```
