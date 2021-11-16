@@ -117,6 +117,7 @@ typedef enum CL_LogLevel
 ```
 The different levels a logger can be at. No output will occur if the level of the logger is higher than the level of the function being called.
 For example, if `CL_LOG_TRACE` is called when the level is set to `CL_LOG_LEVEL_WARN` no output will occur, however if `CL_LOG_ERROR` is called then output will occur.
+By the default the logger is set to output everything and so is set to `CL_LOG_LEVEL_TRACE`.
 
 ### CL_LOG_LVL_SET
 ```
