@@ -1,7 +1,7 @@
 # Welcome to the c_log wiki!
 
 ## Including to project
-Once added to your project the file can be included as follows.
+Once added to your project the file can be included as follows. Make sure the c_log.h file is in the include path of your project.
 ```
 #include <c_log.h>
 ```
@@ -72,8 +72,7 @@ CL_Logger *CL_LOGGER_CREATE(uint16_t output_count, const char *name, const char 
   - `%C` the start and end of color. ex: %C Hello world %C ; in this case Hello world will be printed in color.
   - `%V` the name of the log level which can be TRACE, INFO, WARN, ERROR or FATAL
 
-  If NULL is passed the pattern will be set to CL_DEFAULT_PATTERN macro which can be changed when compiling the `c_log.c` file by adding a 
-  define to the build configuration.
+  If NULL is passed the pattern will be set to CL_DEFAULT_PATTERN macro which is defined in `c_log.h`.
   
   To put a `%` character in the pattern two percent signs must be put like so `%%`.
 
@@ -107,4 +106,4 @@ void CL_LOG_FATAL(Logger *logger, const char *format, ...)
 These functions are used to log using a specific logger.
 
 - `logger` the logger used to output
-- `format` and `...` these can be used like the `printf` function
+- `format` and `...` these can be used like the in `printf` function
