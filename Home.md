@@ -108,19 +108,3 @@ These functions are used to log using a specific logger.
 
 - `logger` the logger used to output
 - `format` and `...` these can be used like the `printf` function
-
-### CL_INIT (DEPRECATED)
-```
-void CL_INIT(void);
-```
-(This function will initialize the global data required to create and use loggers. If not called explicitly it will be called when creating a logger.)
-
-This function now does nothing but the define was kept for compatibility with old code.
-
-### CL_TERMINATE (DEPRECATED)
-```
-void CL_TERMINATE(void);
-```
-(This function will free the global data. This should only be called when all the loggers have been destroyed.)
-
-This function now does nothing but the define was kept for compatibility with old code.
